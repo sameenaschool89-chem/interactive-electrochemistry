@@ -1,0 +1,750 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ElectroChem Interactive | NCERT Class 12 Electrochemistry Guide & Games</title>
+    <meta name="description" content="Master Electrochemistry Class 12 NCERT concepts with engaging games, live simulations, galvanic cell builders, Nernst graphers, and electrolysis calculations.">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="dark-theme">
+    <div class="glow-container">
+        <div class="glow-orb orb-1"></div>
+        <div class="glow-orb orb-2"></div>
+    </div>
+
+    <!-- Navigation Header -->
+    <header class="app-header">
+        <div class="logo">
+            <svg class="logo-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M13 2L3 14H12L11 22L21 10H12L13 2Z" stroke="url(#logo-grad)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                <defs>
+                    <linearGradient id="logo-grad" x1="3" y1="2" x2="21" y2="22" gradientUnits="userSpaceOnUse">
+                        <stop stop-color="#00f0ff"/>
+                        <stop offset="1" stop-color="#ff007f"/>
+                    </linearGradient>
+                </defs>
+            </svg>
+            <span class="logo-text">Electro<span class="gradient-text">Chem</span></span>
+        </div>
+        <nav class="nav-links">
+            <button class="nav-btn active" data-target="dashboard" id="nav-dashboard">
+                <svg class="nav-icon" viewBox="0 0 24 24"><path d="M3 13h8V3H3v10zm0 8h8v-6H3v6zm10 0h8V11h-8v10zm0-18v6h8V3h-8z"/></svg>
+                <span>Dashboard</span>
+            </button>
+            <button class="nav-btn" data-target="lessons" id="nav-lessons">
+                <svg class="nav-icon" viewBox="0 0 24 24"><path d="M12 3L1 9l11 6 9-4.91V17h2V9L12 3zM5.89 12.5L12 15.83l6.11-3.33L12 9.17 5.89 12.5z"/></svg>
+                <span>NCERT Lessons</span>
+            </button>
+            <button class="nav-btn" data-target="galvanic" id="nav-galvanic">
+                <svg class="nav-icon" viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-2 10h-4v4h-2v-4H7v-2h4V7h2v4h4v2z"/></svg>
+                <span>Galvanic Lab</span>
+            </button>
+            <button class="nav-btn" data-target="nernst" id="nav-nernst">
+                <svg class="nav-icon" viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zM9 17H7v-7h2v7zm4 0h-2V7h2v10zm4 0h-2v-4h2v4z"/></svg>
+                <span>Nernst Explorer</span>
+            </button>
+            <button class="nav-btn" data-target="faraday" id="nav-faraday">
+                <svg class="nav-icon" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg>
+                <span>Faraday Workbench</span>
+            </button>
+            <button class="nav-btn" data-target="kohlrausch" id="nav-kohlrausch">
+                <svg class="nav-icon" viewBox="0 0 24 24"><path d="M3 3v18h18V3H3zm14 14H7v-2h10v2zm0-4H7v-2h10v2zm0-4H7V7h10v2z"/></svg>
+                <span>Kohlrausch Puzzle</span>
+            </button>
+            <button class="nav-btn" data-target="quiz" id="nav-quiz">
+                <svg class="nav-icon" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 16h-2v-2h2v2zm1.07-7.75l-.9.92C12.45 11.9 12 12.5 12 14h-2v-.5c0-1.1.45-2.1 1.17-2.83l1.24-1.26c.37-.36.59-.86.59-1.41 0-1.1-.9-2-2-2s-2 .9-2 2H7c0-2.76 2.24-5 5-5s5 2.24 5 5c0 1.04-.42 1.99-1.07 2.75z"/></svg>
+                <span>Quiz Arena</span>
+            </button>
+        </nav>
+    </header>
+
+    <!-- Main Container -->
+    <main class="main-content">
+
+        <!-- 1. DASHBOARD PANEL -->
+        <section id="dashboard" class="content-panel active">
+            <div class="welcome-hero">
+                <h1>Master <span class="gradient-text">Electrochemistry</span></h1>
+                <p>An interactive playground based on NCERT Chemistry Class 12, Volume 1. Engage with virtual labs, build galvanic cells, plate metals, and test your understanding with real numerical games.</p>
+                <div class="stats-row">
+                    <div class="stat-card">
+                        <span class="stat-value" id="stat-progress">0%</span>
+                        <span class="stat-label">Total Progress</span>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-value" id="stat-score">0</span>
+                        <span class="stat-label">ElectroPoints</span>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-value" id="stat-achievements">0/4</span>
+                        <span class="stat-label">Lab Badges</span>
+                    </div>
+                </div>
+            </div>
+
+            <h2 class="section-title">Select Your Activity</h2>
+            <div class="cards-grid">
+                <div class="activity-card" onclick="switchTab('galvanic')">
+                    <div class="card-glow"></div>
+                    <div class="card-icon">🧪</div>
+                    <h3>Galvanic Cell Lab</h3>
+                    <p>Build electrochemical cells, measure standard cell potentials ($E^\circ_{\text{cell}}$), and test your skills in the Voltage Challenge.</p>
+                    <span class="btn-secondary">Enter Lab</span>
+                </div>
+                <div class="activity-card" onclick="switchTab('nernst')">
+                    <div class="card-glow"></div>
+                    <div class="card-icon">📈</div>
+                    <h3>Nernst Explorer</h3>
+                    <p>Manipulate concentrations and temperatures to see non-standard potential variations plotted in real time.</p>
+                    <span class="btn-secondary">Explore Nernst</span>
+                </div>
+                <div class="activity-card" onclick="switchTab('faraday')">
+                    <div class="card-glow"></div>
+                    <div class="card-icon">⚡</div>
+                    <h3>Faraday Workbench</h3>
+                    <p>Run simulated electroplating labs. Calculate charge, current, and deposition masses, and beat the Golden Key Challenge.</p>
+                    <span class="btn-secondary">Open Workbench</span>
+                </div>
+                <div class="activity-card" onclick="switchTab('kohlrausch')">
+                    <div class="card-glow"></div>
+                    <div class="card-icon">🧩</div>
+                    <h3>Kohlrausch Puzzle</h3>
+                    <p>Combine limiting molar conductivities of strong electrolytes to solve for weak electrolytes in drag-and-drop levels.</p>
+                    <span class="btn-secondary">Solve Puzzles</span>
+                </div>
+                <div class="activity-card" onclick="switchTab('quiz')">
+                    <div class="card-glow"></div>
+                    <div class="card-icon">🧠</div>
+                    <h3>Quiz Arena</h3>
+                    <p>Test your knowledge of electrochemical cells, formulas, electrolysis, and battery operations based on NCERT syllabus.</p>
+                    <span class="btn-secondary">Start Quiz</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. NCERT LESSONS PANEL -->
+        <section id="lessons" class="content-panel">
+            <h1 class="panel-header">NCERT Class 12: Electrochemistry <span class="gradient-text">Quick Notes</span></h1>
+            <p class="panel-desc">A comprehensive review of the NCERT Vol 1 syllabus with summaries and key formulas.</p>
+
+            <div class="lessons-layout">
+                <!-- Sidebar topics selection -->
+                <div class="lessons-sidebar">
+                    <button class="lesson-link active" onclick="showLesson(1, this)">1. Electrochemical Cells</button>
+                    <button class="lesson-link" onclick="showLesson(2, this)">2. Nernst Equation & Gibbs</button>
+                    <button class="lesson-link" onclick="showLesson(3, this)">3. Conductance & Kohlrausch</button>
+                    <button class="lesson-link" onclick="showLesson(4, this)">4. Electrolytic Cells & Faraday</button>
+                    <button class="lesson-link" onclick="showLesson(5, this)">5. Commercial Batteries & Corrosion</button>
+                </div>
+
+                <!-- Lesson Content -->
+                <div class="lesson-viewer glass-card">
+                    <!-- Lesson 1 -->
+                    <div id="lesson-1" class="lesson-content active">
+                        <h2>1. Electrochemical Cells (Galvanic / Voltaic)</h2>
+                        <p>An electrochemical cell converts chemical energy released during a spontaneous redox reaction into electrical energy. The most famous example is the <strong>Daniell Cell</strong>, which uses Zinc and Copper electrodes.</p>
+                        
+                        <div class="info-alert">
+                            <strong>NCERT Key Reaction:</strong><br>
+                            Anode (Oxidation): Zn(s) &rarr; Zn²⁺(aq) + 2e⁻ <br>
+                            Cathode (Reduction): Cu²⁺(aq) + 2e⁻ &rarr; Cu(s) <br>
+                            Overall: Zn(s) + Cu²⁺(aq) &rarr; Zn²⁺(aq) + Cu(s)
+                        </div>
+
+                        <h3>Key Concepts:</h3>
+                        <ul>
+                            <li><strong>Anode:</strong> The electrode where oxidation takes place. It has a negative potential with respect to the solution in a galvanic cell.</li>
+                            <li><strong>Cathode:</strong> The electrode where reduction takes place. It has a positive potential with respect to the solution.</li>
+                            <li><strong>Salt Bridge:</strong> U-tube filled with agar gel containing an inert electrolyte (e.g., KCl, KNO₃). It completes the electrical circuit and maintains electrical neutrality in both half-cells.</li>
+                            <li><strong>Electromotive Force (EMF):</strong> The potential difference between two electrodes when no current is drawn through the cell. It is given by:<br>
+                            <span class="formula">E°cell = E°cathode - E°anode</span> (both measured as reduction potentials).</li>
+                        </ul>
+                    </div>
+
+                    <!-- Lesson 2 -->
+                    <div id="lesson-2" class="lesson-content">
+                        <h2>2. Nernst Equation & Gibbs Free Energy</h2>
+                        <p>For any electrode reaction or cell reaction, the electrode/cell potential varies with temperature and concentrations of species. Walther Nernst derived the thermodynamic relation for this dependency.</p>
+                        
+                        <div class="info-alert">
+                            <strong>The Nernst Equation (at 298 K):</strong><br>
+                            <span class="formula">Ecell = E°cell - (0.0592 / n) * log(Q)</span><br>
+                            Where:<br>
+                            - <em>n</em> = number of electrons transferred in the balanced reaction.<br>
+                            - <em>Q</em> = Reaction Quotient = [Products] / [Reactants].
+                        </div>
+
+                        <h3>Relation to Gibbs Free Energy and Equilibrium:</h3>
+                        <ul>
+                            <li><strong>Gibbs Free Energy change (&Delta;G):</strong> The electrical work done by the cell is equal to the decrease in Gibbs energy:<br>
+                            <span class="formula">&Delta;G = -nF * Ecell</span><br>
+                            For standard state conditions: <span class="formula">&Delta;G° = -nF * E°cell</span> (where Faraday constant <em>F &approx; 96487 C/mol</em>).</li>
+                            <li><strong>Equilibrium Constant (Kc):</strong> At equilibrium, cell potential Ecell = 0 and Q = Kc:<br>
+                            <span class="formula">E°cell = (RT / nF) * ln(Kc) &rArr; log(Kc) = (n * E°cell) / 0.0592</span> (at 298 K).</li>
+                        </ul>
+                    </div>
+
+                    <!-- Lesson 3 -->
+                    <div id="lesson-3" class="lesson-content">
+                        <h2>3. Conductance & Kohlrausch's Law</h2>
+                        <p>The resistance (R) of an electrolytic solution is given by: R = &rho; * (l / A) where &rho; is the resistivity and l/A is the cell constant (G*).</p>
+                        
+                        <h3>Definitions:</h3>
+                        <ul>
+                            <li><strong>Conductivity (&kappa;, Kappa):</strong> The inverse of resistivity: <span class="formula">&kappa; = G * G* = (l / A) / R</span>. Unit: S m⁻¹ or S cm⁻¹.</li>
+                            <li><strong>Molar Conductivity (&Lambda;m):</strong> Conductive power of all ions produced by dissolving one mole of electrolyte:<br>
+                            <span class="formula">&Lambda;m = (&kappa; * 1000) / C</span> (where C is molar concentration in mol/L, &kappa; in S cm⁻¹). Unit: S cm² mol⁻¹.</li>
+                        </ul>
+
+                        <h3>Kohlrausch's Law of Independent Migration of Ions:</h3>
+                        <p>At infinite dilution (concentration approaching 0), molar conductivity of an electrolyte is the sum of limiting molar conductivities (&lambda;°) of its constituent ions:</p>
+                        <div class="info-alert">
+                            <span class="formula">&Lambda;°m = &nu;₊&lambda;°₊ + &nu;₋&lambda;°₋</span><br>
+                            Where &nu;₊ and &nu;₋ are the stoichiometric coefficients of cations and anions.
+                        </div>
+                        <p><strong>Application:</strong> To determine the limiting molar conductivity of weak electrolytes (like CH₃COOH) using limiting values of strong electrolytes (HCl, NaCl, CH₃COONa).</p>
+                    </div>
+
+                    <!-- Lesson 4 -->
+                    <div id="lesson-4" class="lesson-content">
+                        <h2>4. Electrolytic Cells & Faraday's Laws</h2>
+                        <p>In an electrolytic cell, external electrical energy is used to drive a non-spontaneous chemical reaction (electrolysis).</p>
+
+                        <h3>Faraday's Laws of Electrolysis:</h3>
+                        <ol>
+                            <li><strong>First Law:</strong> The mass (m) of any substance deposited or liberated at any electrode during electrolysis is directly proportional to the quantity of electricity (Q) passed through the electrolyte:<br>
+                            <span class="formula">m = Z * Q = Z * I * t</span><br>
+                            Where <em>I</em> is current in Amperes, <em>t</em> is time in seconds, and <em>Z</em> is the electrochemical equivalent (Z = M / (n * F)).</li>
+                            <li><strong>Second Law:</strong> When the same quantity of electricity is passed through several electrolytes, the masses of substances liberated are proportional to their chemical equivalent weights (Equivalent weight = Molar mass / number of electrons).</li>
+                        </ol>
+
+                        <div class="info-alert">
+                            <strong>Summary Formula:</strong><br>
+                            <span class="formula">m = (Molar Mass * I * t) / (n * F)</span><br>
+                            Where F = 96487 C mol⁻¹, and n is the charge of the metal ion (valency).
+                        </div>
+                    </div>
+
+                    <!-- Lesson 5 -->
+                    <div id="lesson-5" class="lesson-content">
+                        <h2>5. Commercial Batteries & Corrosion</h2>
+                        <p>Batteries are galvanic cells linked in series. They are divided into two main categories: primary and secondary.</p>
+
+                        <h3>Types of Cells:</h3>
+                        <ul>
+                            <li><strong>Primary Batteries:</strong> Cannot be recharged. The reaction occurs only once.
+                                <ul>
+                                    <li><em>Dry Cell (Leclanché cell):</em> Zn anode, Carbon (MnO₂) cathode, NH₄Cl & ZnCl₂ paste. Voltage &approx; 1.5 V.</li>
+                                    <li><em>Mercury Cell:</em> Zn-Hg amalgam anode, HgO-Carbon cathode, KOH-ZnO paste electrolyte. Voltage &approx; 1.35 V (remains constant).</li>
+                                </ul>
+                            </li>
+                            <li><strong>Secondary Batteries:</strong> Rechargable. The reactions can be reversed by passing current.
+                                <ul>
+                                    <li><em>Lead Storage Battery:</em> Pb anode, PbO₂ cathode, 38% H₂SO₄ electrolyte. (Used in automobiles).</li>
+                                    <li><em>Nickel-Cadmium Cell:</em> Longer life but expensive. Cd anode, NiOOH cathode, KOH electrolyte.</li>
+                                </ul>
+                            </li>
+                            <li><strong>Fuel Cells:</strong> Direct conversion of combustion energy of fuels (like hydrogen, methane) into electricity. The <strong>H₂-O₂ Fuel Cell</strong> is highly efficient, clean, and was used in the Apollo space program.</li>
+                        </ul>
+
+                        <h3>Corrosion:</h3>
+                        <p>A slow process of eating away of metals by the action of atmospheric gases and moisture. Rusting of iron is an electrochemical phenomenon. Iron acts as anode (Fe &rarr; Fe²⁺ + 2e⁻), oxygen in acidic environment reduced at cathode. Prevention: galvanizing, sacrificial anode (Mg/Zn block).</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. GALVANIC CELL LAB PANEL -->
+        <section id="galvanic" class="content-panel">
+            <h1 class="panel-header">Galvanic <span class="gradient-text">Cell Lab</span></h1>
+            <p class="panel-desc">Assemble components to build working cells, observe the molecular animation, and test yourself in the standard voltage challenge.</p>
+
+            <div class="lab-workspace">
+                <!-- Simulation Area -->
+                <div class="simulation-card glass-card">
+                    <!-- Virtual Cell Visualizer -->
+                    <div class="cell-visualizer">
+                        <!-- Connecting Wire & Voltmeter -->
+                        <div class="wire-voltmeter-container">
+                            <div class="wire wire-left"></div>
+                            <div class="voltmeter-unit" id="voltmeter-box">
+                                <div class="voltmeter-display">
+                                    <div class="needle" id="voltmeter-needle"></div>
+                                    <span class="digital-voltage" id="voltage-readout">0.00 V</span>
+                                </div>
+                                <span class="voltmeter-label">VOLTMETER</span>
+                            </div>
+                            <div class="wire wire-right"></div>
+                        </div>
+
+                        <!-- Salt Bridge -->
+                        <div class="salt-bridge">
+                            <div class="bridge-tube">
+                                <div class="salt-bridge-flow left-flow"></div>
+                                <div class="salt-bridge-flow right-flow"></div>
+                            </div>
+                            <span class="bridge-label">Salt Bridge (KNO₃)</span>
+                        </div>
+
+                        <!-- Left Beaker (Anode) -->
+                        <div class="beaker-container left-beaker">
+                            <div class="solution-fill left-sol-fill" id="left-solution"></div>
+                            <div class="electrode metal-electrode left-electrode" id="left-elec-rod"></div>
+                            <div class="bubbler Pt-bubbler" id="left-bubbler" style="display: none;">
+                                <div class="bubbles"></div>
+                            </div>
+                            <div class="ion-field" id="left-ions"></div>
+                            <span class="beaker-label" id="left-beaker-label">Anode</span>
+                        </div>
+
+                        <!-- Right Beaker (Cathode) -->
+                        <div class="beaker-container right-beaker">
+                            <div class="solution-fill right-sol-fill" id="right-solution"></div>
+                            <div class="electrode metal-electrode right-electrode" id="right-elec-rod"></div>
+                            <div class="bubbler Pt-bubbler" id="right-bubbler" style="display: none;">
+                                <div class="bubbles"></div>
+                            </div>
+                            <div class="ion-field" id="right-ions"></div>
+                            <span class="beaker-label" id="right-beaker-label">Cathode</span>
+                        </div>
+                    </div>
+
+                    <!-- Flow Information Overlay -->
+                    <div class="flow-indicators">
+                        <span id="electrons-indicator">← Electrons Flow</span>
+                        <span id="current-indicator">Current Flow →</span>
+                    </div>
+
+                    <!-- Cell Reactions Panel -->
+                    <div class="reactions-box">
+                        <div class="rxn-half"><strong>Anode half-reaction (Oxidation):</strong> <span id="anode-rxn">-</span></div>
+                        <div class="rxn-half"><strong>Cathode half-reaction (Reduction):</strong> <span id="cathode-rxn">-</span></div>
+                        <div class="rxn-net"><strong>Overall Redox Cell Reaction:</strong> <span id="net-rxn">-</span></div>
+                        <div class="cell-notation"><strong>Standard IUPAC Notation:</strong> <span id="cell-notation-txt">-</span></div>
+                    </div>
+                </div>
+
+                <!-- Control Panels -->
+                <div class="lab-controls glass-card">
+                    <!-- Mode toggler -->
+                    <div class="panel-tabs">
+                        <button class="panel-tab-btn active" id="btn-sandbox" onclick="setGalvanicMode('sandbox')">Lab Sandbox</button>
+                        <button class="panel-tab-btn" id="btn-challenge" onclick="setGalvanicMode('challenge')">Cell Challenge</button>
+                    </div>
+
+                    <!-- Sandbox Mode Panel -->
+                    <div id="galvanic-sandbox-controls" class="mode-panel active">
+                        <h3>Anode (Left Half-Cell)</h3>
+                        <div class="control-group">
+                            <label for="anode-metal-select">Select Electrode Material:</label>
+                            <select id="anode-metal-select" onchange="updateGalvanicSimulation()">
+                                <option value="Mg">Magnesium (Mg/Mg²⁺) [E° = -2.37 V]</option>
+                                <option value="Al">Aluminium (Al/Al³⁺) [E° = -1.66 V]</option>
+                                <option value="Zn" selected>Zinc (Zn/Zn²⁺) [E° = -0.76 V]</option>
+                                <option value="Fe">Iron (Fe/Fe²⁺) [E° = -0.44 V]</option>
+                                <option value="Ni">Nickel (Ni/Ni²⁺) [E° = -0.25 V]</option>
+                                <option value="Pb">Lead (Pb/Pb²⁺) [E° = -0.13 V]</option>
+                                <option value="H">Hydrogen (Pt/H₂/H⁺) [E° = 0.00 V]</option>
+                                <option value="Cu">Copper (Cu/Cu²⁺) [E° = +0.34 V]</option>
+                                <option value="Ag">Silver (Ag/Ag⁺) [E° = +0.80 V]</option>
+                            </select>
+                        </div>
+                        <div class="control-group">
+                            <label>Electrolyte Concentration: <span id="anode-conc-val">1.0 M</span></label>
+                            <input type="range" id="anode-conc-slider" min="0.001" max="2.0" step="0.05" value="1.0" oninput="updateGalvanicSimulation()">
+                        </div>
+
+                        <h3>Cathode (Right Half-Cell)</h3>
+                        <div class="control-group">
+                            <label for="cathode-metal-select">Select Electrode Material:</label>
+                            <select id="cathode-metal-select" onchange="updateGalvanicSimulation()">
+                                <option value="Mg">Magnesium (Mg/Mg²⁺) [E° = -2.37 V]</option>
+                                <option value="Al">Aluminium (Al/Al³⁺) [E° = -1.66 V]</option>
+                                <option value="Zn">Zinc (Zn/Zn²⁺) [E° = -0.76 V]</option>
+                                <option value="Fe">Iron (Fe/Fe²⁺) [E° = -0.44 V]</option>
+                                <option value="Ni">Nickel (Ni/Ni²⁺) [E° = -0.25 V]</option>
+                                <option value="Pb">Lead (Pb/Pb²⁺) [E° = -0.13 V]</option>
+                                <option value="H">Hydrogen (Pt/H₂/H⁺) [E° = 0.00 V]</option>
+                                <option value="Cu" selected>Copper (Cu/Cu²⁺) [E° = +0.34 V]</option>
+                                <option value="Ag">Silver (Ag/Ag⁺) [E° = +0.80 V]</option>
+                            </select>
+                        </div>
+                        <div class="control-group">
+                            <label>Electrolyte Concentration: <span id="cathode-conc-val">1.0 M</span></label>
+                            <input type="range" id="cathode-conc-slider" min="0.001" max="2.0" step="0.05" value="1.0" oninput="updateGalvanicSimulation()">
+                        </div>
+                    </div>
+
+                    <!-- Challenge Mode Panel -->
+                    <div id="galvanic-challenge-controls" class="mode-panel">
+                        <div class="challenge-box">
+                            <h4>Target Cell Potential Challenge</h4>
+                            <p id="challenge-desc">Configure the cell to achieve a standard voltage (E°cell) of exactly <strong>1.56 V</strong> using standard concentration (1.0 M).</p>
+                            <div class="challenge-actions">
+                                <button class="btn-primary" onclick="verifyGalvanicChallenge()">Verify Configuration</button>
+                                <button class="btn-secondary" onclick="generateGalvanicChallenge()">New Target</button>
+                            </div>
+                            <div class="challenge-feedback" id="challenge-feedback-box"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. NERNST EXPLORER PANEL -->
+        <section id="nernst" class="content-panel">
+            <h1 class="panel-header">Nernst <span class="gradient-text">Equation Explorer</span></h1>
+            <p class="panel-desc">Interact with temperature and cell quotients to see real-time updates and concentrations curves of standard and non-standard potentials.</p>
+
+            <div class="nernst-workspace">
+                <!-- Plotting Section -->
+                <div class="graph-card glass-card">
+                    <h3>Potential vs. Concentration Ratio Plot</h3>
+                    <div class="graph-container">
+                        <canvas id="nernst-chart" width="550" height="300"></canvas>
+                    </div>
+                    <div class="graph-legend">
+                        <span class="legend-dot standard-dot"></span> Standard State (E°cell)
+                        <span class="legend-dot current-dot"></span> Current State (Ecell)
+                    </div>
+                </div>
+
+                <!-- Parameters Control & Math -->
+                <div class="nernst-controls glass-card">
+                    <h3>Simulation Parameters</h3>
+                    
+                    <div class="control-group">
+                        <label>Cell System: </label>
+                        <select id="nernst-system-select" onchange="setupNernstSystem()">
+                            <option value="Zn-Cu">Daniell Cell (Zn / Cu²⁺) [E° = 1.10V, n = 2]</option>
+                            <option value="Mg-Ag">Magnesium / Silver Cell (Mg / Ag⁺) [E° = 3.17V, n = 2]</option>
+                            <option value="Fe-Ni">Iron / Nickel Cell (Fe / Ni²⁺) [E° = 0.19V, n = 2]</option>
+                            <option value="Zn-H">Zinc / SHE Cell (Zn / H⁺) [E° = 0.76V, n = 2]</option>
+                        </select>
+                    </div>
+
+                    <div class="control-group">
+                        <label>Temperature: <span id="nernst-temp-val">298 K</span> (<span id="nernst-temp-c">25°C</span>)</label>
+                        <input type="range" id="nernst-temp-slider" min="100" max="600" step="5" value="298" oninput="calculateNernst()">
+                    </div>
+
+                    <div class="control-group">
+                        <label>Anode Ion Concentration [Aⁿ⁺]: <span id="nernst-anode-conc">1.000 M</span></label>
+                        <input type="range" id="nernst-anode-slider" min="-3" max="1" step="0.1" value="0" oninput="calculateNernst()">
+                        <span class="range-subtext">(Logarithmic Scale: 0.001M to 10M)</span>
+                    </div>
+
+                    <div class="control-group">
+                        <label>Cathode Ion Concentration [Cᵐ⁺]: <span id="nernst-cathode-conc">1.000 M</span></label>
+                        <input type="range" id="nernst-cathode-slider" min="-3" max="1" step="0.1" value="0" oninput="calculateNernst()">
+                        <span class="range-subtext">(Logarithmic Scale: 0.001M to 10M)</span>
+                    </div>
+
+                    <!-- Live Math Output -->
+                    <div class="math-box">
+                        <h4>Real-Time Equations</h4>
+                        <div class="math-line">
+                            Reaction Quotient: <span class="math-eq">Q = [Anode] / [Cathode]</span> = <span id="nernst-q-val">1.00</span>
+                        </div>
+                        <div class="math-line">
+                            Nernst Math: <span class="math-eq">E = E° - (RT/nF) * ln(Q)</span>
+                        </div>
+                        <div class="math-val-row">
+                            <div class="math-val-card">
+                                <span class="val-title">Standard Potential E°</span>
+                                <span class="val-num" id="nernst-std-pot">1.10 V</span>
+                            </div>
+                            <div class="math-val-card highlight">
+                                <span class="val-title">Actual Potential E</span>
+                                <span class="val-num" id="nernst-act-pot">1.10 V</span>
+                            </div>
+                            <div class="math-val-card">
+                                <span class="val-title">Gibbs Energy &Delta;G</span>
+                                <span class="val-num" id="nernst-gibbs">-212.3 kJ</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. FARADAY WORKBENCH PANEL -->
+        <section id="faraday" class="content-panel">
+            <h1 class="panel-header">Faraday's <span class="gradient-text">Electrolysis Workbench</span></h1>
+            <p class="panel-desc">Operate an industrial electroplating bath. Regulate currents and timers, watch metal deposition on the cathode, and complete plating missions.</p>
+
+            <div class="faraday-workspace">
+                <!-- Electrolysis Tank View -->
+                <div class="tank-card glass-card">
+                    <h3>Electroplating Bath (Cathodic Deposition)</h3>
+                    
+                    <div class="tank-visual">
+                        <!-- Electric Source (Battery) -->
+                        <div class="dc-source">
+                            <div class="dc-dial" id="dc-light"></div>
+                            <span class="dc-label">DC POWER SUPPLY</span>
+                            <span class="dc-digital" id="dc-current-display">0.0 A</span>
+                        </div>
+                        
+                        <!-- Wires and hanger -->
+                        <div class="bath-assembly">
+                            <div class="hanger-wire neg-wire"></div>
+                            <div class="hanger-wire pos-wire"></div>
+                            <div class="tank-rim"></div>
+                            
+                            <!-- Liquid beaker -->
+                            <div class="bath-fluid">
+                                <div class="fluid-waves"></div>
+                                <div class="ions-moving" id="bath-ions"></div>
+                                
+                                <!-- Anode electrode (Source Metal) -->
+                                <div class="plating-electrode source-anode" id="faraday-anode">
+                                    <span class="label">ANODE (+)</span>
+                                </div>
+                                
+                                <!-- Cathode electrode (Key to plate) -->
+                                <div class="plating-electrode object-cathode" id="faraday-cathode">
+                                    <!-- Metallic object representation -->
+                                    <div class="plate-metal-layer" id="metal-deposit-layer"></div>
+                                    <svg class="key-object" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                        <circle cx="6" cy="12" r="4" stroke="currentColor" stroke-width="2"/>
+                                        <path d="M10 12H20M17 12V15M20 12V15" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                                    </svg>
+                                    <span class="label">CATHODE (-)</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Real-Time Metrics -->
+                    <div class="metrics-grid">
+                        <div class="metric-box">
+                            <span class="metric-lbl">Total Charge (Q)</span>
+                            <span class="metric-val" id="plating-charge">0.0 C</span>
+                        </div>
+                        <div class="metric-box">
+                            <span class="metric-lbl">Faradays (mol e⁻)</span>
+                            <span class="metric-val" id="plating-faradays">0.0000 F</span>
+                        </div>
+                        <div class="metric-box">
+                            <span class="metric-lbl">Time Elapsed</span>
+                            <span class="metric-val" id="plating-timer">00:00.0</span>
+                        </div>
+                        <div class="metric-box highlighted">
+                            <span class="metric-lbl">Mass Deposited</span>
+                            <span class="metric-val" id="plating-mass">0.0000 g</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Simulation & Game Controls -->
+                <div class="faraday-controls glass-card">
+                    <div class="panel-tabs">
+                        <button class="panel-tab-btn active" id="btn-faraday-sandbox" onclick="setFaradayMode('sandbox')">Electrolysis Sandbox</button>
+                        <button class="panel-tab-btn" id="btn-faraday-challenge" onclick="setFaradayMode('challenge')">Plating Mission</button>
+                    </div>
+
+                    <!-- Sandbox Form -->
+                    <div id="faraday-sandbox-controls" class="mode-panel active">
+                        <div class="control-group">
+                            <label>Electrolyte Solution:</label>
+                            <select id="plating-sol-select" onchange="setupFaradayPlating()">
+                                <option value="Cu">Copper Sulphate (CuSO₄) [M = 63.5 g/mol, n = 2]</option>
+                                <option value="Ag">Silver Nitrate (AgNO₃) [M = 107.9 g/mol, n = 1]</option>
+                                <option value="Au">Gold Chloride (AuCl₃) [M = 197.0 g/mol, n = 3]</option>
+                                <option value="Zn">Zinc Nitrate (Zn(NO₃)₂) [M = 65.4 g/mol, n = 2]</option>
+                            </select>
+                        </div>
+
+                        <div class="control-group">
+                            <label>Amperage Current: <span id="plating-current-val">2.5 A</span></label>
+                            <input type="range" id="plating-current-slider" min="0.1" max="10.0" step="0.1" value="2.5" oninput="setupFaradayPlating()">
+                        </div>
+
+                        <div class="control-group">
+                            <label>Electrolysis Time: <span id="plating-duration-val">120 s</span></label>
+                            <input type="range" id="plating-duration-slider" min="10" max="600" step="10" value="120" oninput="setupFaradayPlating()">
+                        </div>
+
+                        <div class="sim-actions">
+                            <button class="btn-primary" id="btn-run-electrolysis" onclick="toggleElectrolysis()">Start Electrolysis</button>
+                            <button class="btn-secondary" id="btn-reset-electrolysis" onclick="resetElectrolysis()">Reset Tank</button>
+                        </div>
+                    </div>
+
+                    <!-- Challenge Form -->
+                    <div id="faraday-challenge-controls" class="mode-panel">
+                        <div class="challenge-box">
+                            <h4>Mission: The Golden Key Plating</h4>
+                            <p id="plating-mission-desc">Plate exactly <strong>0.500 g</strong> of <strong>Silver (Ag)</strong> onto the cathode. Adjust the current and time, then click run. The simulation will stop automatically when the timer runs out.</p>
+                            <div class="challenge-actions">
+                                <button class="btn-primary" id="btn-run-mission" onclick="startFaradayMission()">Run Plating Mission</button>
+                                <button class="btn-secondary" onclick="generateFaradayMission()">New Mission</button>
+                            </div>
+                            <div class="challenge-feedback" id="plating-feedback-box"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 6. KOHLRAUSCH PUZZLE PANEL -->
+        <section id="kohlrausch" class="content-panel">
+            <h1 class="panel-header">Kohlrausch <span class="gradient-text">Ionic Puzzle</span></h1>
+            <p class="panel-desc">Solve Kohlrausch's law equation levels. Drag electrolyte limiting molar conductivity values to find the values of weak electrolytes.</p>
+
+            <div class="kohlrausch-workspace">
+                <div class="puzzle-main glass-card">
+                    <div class="puzzle-header">
+                        <h2>Level <span id="puzzle-level">1</span>: Find limiting molar conductivity for <span class="gradient-text" id="puzzle-target-formula">CH₃COOH</span></h2>
+                        <p class="puzzle-guide-text">According to Kohlrausch's Law, you can find the limiting molar conductivity of a weak electrolyte by adding and subtracting known values of strong electrolytes.</p>
+                    </div>
+
+                    <!-- Equation Slot Area -->
+                    <div class="equation-builder">
+                        <span class="eqn-side">&Lambda;°m(<span id="target-placeholder">CH₃COOH</span>) = </span>
+                        <div class="builder-slots">
+                            <!-- Slot 1 -->
+                            <div class="puzzle-slot dropzone" id="slot-1" data-slot="1">Drag here</div>
+                            <!-- Op 1 -->
+                            <div class="puzzle-op dropzone" id="op-1" data-slot="op1">?</div>
+                            <!-- Slot 2 -->
+                            <div class="puzzle-slot dropzone" id="slot-2" data-slot="2">Drag here</div>
+                            <!-- Op 2 -->
+                            <div class="puzzle-op dropzone" id="op-2" data-slot="op2">?</div>
+                            <!-- Slot 3 -->
+                            <div class="puzzle-slot dropzone" id="slot-3" data-slot="3">Drag here</div>
+                        </div>
+                    </div>
+
+                    <!-- Available Cards to Drag -->
+                    <div class="cards-source-container">
+                        <h4>Available Strong Electrolytes:</h4>
+                        <div class="cards-deck" id="deck-electrolytes">
+                            <!-- Populated by JS -->
+                        </div>
+                        
+                        <h4>Mathematical Operators:</h4>
+                        <div class="cards-deck" id="deck-operators">
+                            <div class="puzzle-card op-card" draggable="true" data-type="op" data-value="+">+</div>
+                            <div class="puzzle-card op-card" draggable="true" data-type="op" data-value="-">-</div>
+                        </div>
+                    </div>
+
+                    <!-- Math calculation input -->
+                    <div class="calculation-submission">
+                        <label for="user-puzzle-calc">Calculate Molar Conductivity (S cm² mol⁻¹):</label>
+                        <div class="calc-input-row">
+                            <input type="number" id="user-puzzle-calc" placeholder="Enter calculated value" step="0.1">
+                            <button class="btn-primary" onclick="verifyKohlrauschPuzzle()">Submit Solution</button>
+                        </div>
+                    </div>
+
+                    <div class="puzzle-feedback" id="puzzle-feedback-box"></div>
+                </div>
+
+                <!-- Info summary side card -->
+                <div class="puzzle-side glass-card">
+                    <h3>Electrolyte Reference Guide</h3>
+                    <div class="info-alert">
+                        Molar conductivity at infinite dilution (&Lambda;°m) of strong electrolytes can be measured directly, but weak electrolytes must be calculated.
+                    </div>
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Electrolyte</th>
+                                <th>&Lambda;°m Value (S cm² mol⁻¹)</th>
+                            </tr>
+                        </thead>
+                        <tbody id="puzzle-reference-tbody">
+                            <!-- Populated by JS -->
+                        </tbody>
+                    </table>
+                    <div class="level-indicator">
+                        <span>Puzzles Solved:</span>
+                        <span id="puzzle-solved-indicator" class="highlight-val">0 / 3</span>
+                    </div>
+                    <button class="btn-secondary" style="width: 100%; margin-top: 15px;" onclick="resetPuzzleGame()">Reset Level Progress</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- 7. QUIZ ARENA PANEL -->
+        <section id="quiz" class="content-panel">
+            <h1 class="panel-header">Electrochemistry <span class="gradient-text">Quiz Arena</span></h1>
+            <p class="panel-desc">Test your understanding of NCERT Electrochemistry concepts. Score 80%+ to unlock the Quiz Champion badge!</p>
+            
+            <div class="quiz-workspace glass-card" style="grid-template-columns: 1fr; max-width: 800px; margin: 0 auto; display: block; padding: 40px;">
+                <!-- Start Screen -->
+                <div id="quiz-start-screen" class="quiz-screen active" style="text-align: center; display: flex; flex-direction: column; align-items: center; gap: 20px;">
+                    <div class="card-icon" style="font-size: 4.5rem; margin-bottom: 10px;">🧠</div>
+                    <h2>Are you ready to test your knowledge?</h2>
+                    <p style="color: var(--text-secondary); max-width: 500px; line-height: 1.6;">
+                        This quiz consists of 10 NCERT-aligned questions covering: Galvanic cells, Nernst equation, Conductance, Faraday's laws of electrolysis, batteries, and corrosion.
+                    </p>
+                    <button class="btn-primary" onclick="startQuiz()" style="padding: 14px 35px; font-size: 1.1rem; margin-top: 15px;">Begin Quiz Challenge</button>
+                </div>
+                
+                <!-- Question Screen -->
+                <div id="quiz-question-screen" class="quiz-screen" style="display: none;">
+                    <div class="quiz-header-row" style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 25px; border-bottom: 1px solid rgba(255,255,255,0.05); padding-bottom: 15px;">
+                        <span class="quiz-progress-lbl" style="font-weight: 600; font-size: 0.95rem; color: var(--neon-cyan);">Question <span id="quiz-current-q">1</span> of 10</span>
+                        <div class="quiz-progress-bar-container" style="background: #1e293b; border-radius: 4px; width: 60%; height: 8px; overflow: hidden;">
+                            <div class="quiz-progress-bar" id="quiz-progress-fill" style="height: 100%; width: 10%; background: var(--cyan-grad); transition: width 0.4s ease;"></div>
+                        </div>
+                    </div>
+                    
+                    <div class="quiz-question-card" style="margin-bottom: 25px;">
+                        <h3 id="quiz-question-text" style="font-size: 1.35rem; line-height: 1.5; margin-bottom: 25px; font-family: 'Outfit', sans-serif;">Which of the following describes the relationship between standard cell potential and Gibbs energy?</h3>
+                        <div class="quiz-options-list" id="quiz-options-container" style="display: flex; flex-direction: column; gap: 15px;">
+                            <!-- Populated dynamically -->
+                        </div>
+                    </div>
+                    
+                    <div class="info-alert" id="quiz-explanation" style="display: none; background: rgba(57, 255, 20, 0.05); border-left-color: var(--neon-green); margin-top: 25px;">
+                        <strong>Explanation:</strong> <span id="quiz-explanation-text">The standard Gibbs energy is related by the formula delta G = -nFE.</span>
+                    </div>
+                    
+                    <div class="quiz-actions-row" style="display: flex; justify-content: flex-end; margin-top: 30px;">
+                        <button class="btn-primary" id="btn-quiz-next" onclick="nextQuizQuestion()" style="display: none;">Next Question &rarr;</button>
+                    </div>
+                </div>
+                
+                <!-- Score Screen -->
+                <div id="quiz-score-screen" class="quiz-screen" style="display: none; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 20px;">
+                    <div class="modal-icon" id="quiz-score-icon" style="font-size: 4.5rem; margin-bottom: 10px;">🏆</div>
+                    <h2>Challenge Completed!</h2>
+                    <div class="score-circle" style="border: 4px solid var(--neon-cyan); border-radius: 50%; width: 150px; height: 150px; display: flex; flex-direction: column; justify-content: center; align-items: center; box-shadow: var(--glow-shadow); margin: 15px 0;">
+                        <span id="quiz-score-display" style="font-size: 2.2rem; font-weight: 800; color: var(--neon-cyan); font-family: 'Outfit';">8/10</span>
+                        <span class="score-percent" id="quiz-percent-display" style="font-size: 0.9rem; color: var(--text-muted); text-transform: uppercase;">80%</span>
+                    </div>
+                    <p id="quiz-score-feedback" style="color: var(--text-secondary); max-width: 500px; line-height: 1.6; margin-bottom: 15px;">Excellent score! You have mastered electrochemistry concepts.</p>
+                    <div class="quiz-actions-row" style="display: flex; gap: 15px;">
+                        <button class="btn-primary" onclick="startQuiz()">Retry Quiz</button>
+                        <button class="btn-secondary" onclick="switchTab('dashboard')">Go to Dashboard</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- App Modals (Success, alerts, achievements) -->
+    <div class="modal-overlay" id="success-modal">
+        <div class="modal-card glass-card">
+            <div class="modal-icon" id="modal-badge-icon">🏆</div>
+            <h2 id="modal-title">Challenge Completed!</h2>
+            <p id="modal-message">Congratulations! You earned a new badge.</p>
+            <button class="btn-primary" onclick="closeModal()">Awesome!</button>
+        </div>
+    </div>
+
+    <!-- Script linking -->
+    <script src="app.js"></script>
+</body>
+</html>
